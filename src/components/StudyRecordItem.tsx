@@ -47,19 +47,25 @@ export function StudyRecordItem({ record, onUpdate, onDelete }: Props) {
     }
 
     return (
-        <li>
+        <li className="record-row">
             { isEditing ? (
                 <>
-                    {record.date} <input aria-label="内容編集" type="text" value={editContent} onChange={(e) => setEditContent(e.target.value)} /> <input aria-label="時間編集" type="number" value={editMinutes} onChange={(e) => setEditMinutes(Number(e.target.value))}/> {record.category}
-                    <button onClick={handleEditSave}>保存</button>
-                    <button onClick={handleEditCancel}>キャンセル</button>
-                    {error && <p role="alert">{error}</p>}
+                    <span className="cell-date">{record.date}</span>
+                    <span className="cell-content"><input aria-label="内容編集" type="text" value={editContent} onChange={(e) => setEditContent(e.target.value)} /></span>
+                    <span className="cell-minutes"><input aria-label="時間編集" type="number" value={editMinutes} onChange={(e) => setEditMinutes(Number(e.target.value))}/></span>
+                    <span className="cell-category">{record.category}</span>
+                    <span className="cell-action1"><button onClick={handleEditSave}>保存</button></span>
+                    <span className="cell-action2"><button className="button-secondary" onClick={handleEditCancel}>キャンセル</button></span>
+                    {error && <p className="record-error" role="alert">{error}</p>}
                 </>
             ) : (
                 <>
-                    {record.date} {record.content} {record.minutes} {record.category}
-                    <button onClick={handleEditStart}>編集</button>
-                    <button onClick={handleDelete}>削除</button>
+                    <span className="cell-date">{record.date}</span>
+                    <span className="cell-content">{record.content}</span>
+                    <span className="cell-minutes">{record.minutes}分</span>
+                    <span className="cell-category">{record.category}</span>
+                    <span className="cell-action1"><button onClick={handleEditStart}>編集</button></span>
+                    <span className="cell-action2"><button className="button-danger" onClick={handleDelete}>削除</button></span>
                 </>
             )}
         </li>

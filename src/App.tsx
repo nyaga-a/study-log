@@ -56,17 +56,19 @@ function App() {
     <div>
       <h1>学習記録</h1>
       <AddRecordForm categories={categories} onAdd={handleAdd}/>
-      <label>
-        絞り込み：
-        <select aria-label="絞り込み" value={filterCategory} onChange={(e) => setFilterCategory(e.target.value)}>
-          <option value="all">すべて</option>
-          {categories.map((c) => (
-            <option key={c} value={c}>{c}</option>
-          ))}
-        </select>
-      </label>
-      <p>合計：{total}分</p>
-      <ul>
+      <div className="toolbar">
+        <label>
+          絞り込み：
+          <select aria-label="絞り込み" value={filterCategory} onChange={(e) => setFilterCategory(e.target.value)}>
+            <option value="all">すべて</option>
+            {categories.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
+        </label>
+        <p>合計：{total}分</p>
+      </div>
+      <ul className="record-list">
         {visibleRecords.map((r) => (
           <StudyRecordItem
             key={r.id}
