@@ -129,6 +129,10 @@ button, input, select {
   .cell-minutes { grid-area: minutes; }
   .cell-action1 { grid-area: action1; }
   .cell-action2 { grid-area: action2; }
+  .add-form{
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 .record-row input {
   width:100%;
