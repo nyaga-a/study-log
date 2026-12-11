@@ -115,7 +115,7 @@ button, input, select {
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .record-row {
     grid-template-columns: 1fr 96px;
     grid-template-areas:
